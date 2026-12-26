@@ -2,7 +2,7 @@
 
 **Installed and owner-confirmed on 26 December 2026.** No action is needed on the working keyboard.
 
-[Keyboard guide](K70-KEYBOARD-GUIDE.md) · [How we built it](PROCESS.md) · [Roadmap](ROADMAP.md) · [Technical handoff](diffed.md)
+[Install & flash (easy)](INSTALL.md) · [Keyboard guide](K70-KEYBOARD-GUIDE.md) · [How we built it](PROCESS.md) · [Roadmap](ROADMAP.md) · [Technical handoff](diffed.md)
 
 Built on **[ZMK Firmware](https://zmk.dev)** ([zmkfirmware/zmk](https://github.com/zmkfirmware/zmk)) and the Zephyr RTOS. See [Credits and license](#credits-and-license).
 
@@ -39,14 +39,20 @@ Use the stock application only as a reference or for approved recovery. The chip
 
 ## Flash or recover
 
-A friendly two-way tool handles both directions. Close iCUE and SignalRGB first, then hold **B + L while reconnecting USB** to enter the loader when prompted.
+### Easiest: the app (no command line)
+
+Double-click **`Flash-GUI.bat`** to open a simple window with two buttons — **Flash custom firmware** and **Recover to stock**. First time only, see the 3-minute setup in **[INSTALL.md](INSTALL.md)**.
+
+Close iCUE and SignalRGB first, then hold **B + L while reconnecting USB** to enter loader mode, and click a button. It verifies each image by SHA-256 and shows progress and a green/red result.
+
+### Command line
 
 ~~~powershell
 py flash.py --push      # flash the custom UK ZMK firmware
 py flash.py --recover   # restore the original Corsair firmware
 ~~~
 
-Or just double-click **FLASH.bat** for the menu. It verifies each image by SHA-256 before writing.
+Or double-click **FLASH.bat** for a text menu. Same SHA-256 checks.
 
 ## Credits and license
 

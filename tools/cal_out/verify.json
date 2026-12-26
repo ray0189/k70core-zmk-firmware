@@ -1,0 +1,684 @@
+{
+  "keys": [
+    {
+      "pos": 0,
+      "keyid": "Esc@0.00,0.0",
+      "label": "Esc",
+      "code": "ESC",
+      "got": "Escape",
+      "match": true
+    },
+    {
+      "pos": 1,
+      "keyid": "F1@2.00,0.0",
+      "label": "F1",
+      "code": "F1",
+      "got": "F1",
+      "match": true
+    },
+    {
+      "pos": 2,
+      "keyid": "F2@3.00,0.0",
+      "label": "F2",
+      "code": "F2",
+      "got": "F2",
+      "match": true
+    },
+    {
+      "pos": 3,
+      "keyid": "F3@4.00,0.0",
+      "label": "F3",
+      "code": "F3",
+      "got": "F3",
+      "match": true
+    },
+    {
+      "pos": 4,
+      "keyid": "F4@5.00,0.0",
+      "label": "F4",
+      "code": "F4",
+      "got": "F4",
+      "match": true
+    },
+    {
+      "pos": 5,
+      "keyid": "F5@6.50,0.0",
+      "label": "F5",
+      "code": "F5",
+      "got": "F5",
+      "match": true
+    },
+    {
+      "pos": 6,
+      "keyid": "F6@7.50,0.0",
+      "label": "F6",
+      "code": "F6",
+      "got": "F6",
+      "match": true
+    },
+    {
+      "pos": 7,
+      "keyid": "F7@8.50,0.0",
+      "label": "F7",
+      "code": "F7",
+      "got": "F7",
+      "match": true
+    },
+    {
+      "pos": 8,
+      "keyid": "F8@9.50,0.0",
+      "label": "F8",
+      "code": "F8",
+      "got": "F8",
+      "match": true
+    },
+    {
+      "pos": 9,
+      "keyid": "F9@11.00,0.0",
+      "label": "F9",
+      "code": "F9",
+      "got": "F9",
+      "match": true
+    },
+    {
+      "pos": 10,
+      "keyid": "F10@12.00,0.0",
+      "label": "F10",
+      "code": "F10",
+      "got": "F10",
+      "match": true
+    },
+    {
+      "pos": 11,
+      "keyid": "F11@13.00,0.0",
+      "label": "F11",
+      "code": "F11",
+      "got": "F11",
+      "match": true
+    },
+    {
+      "pos": 12,
+      "keyid": "F12@14.00,0.0",
+      "label": "F12",
+      "code": "F12",
+      "got": "F12",
+      "match": true
+    },
+    {
+      "pos": 13,
+      "keyid": "ScLk@16.25,0.0",
+      "label": "ScLk",
+      "code": "SLCK",
+      "got": "Scroll_Lock",
+      "match": true
+    },
+    {
+      "pos": 14,
+      "keyid": "Pause@17.25,0.0",
+      "label": "Pause",
+      "code": "PAUSE_BREAK",
+      "got": "Pause",
+      "match": true
+    },
+    {
+      "pos": 15,
+      "keyid": "`@0.00,1.25",
+      "label": "`",
+      "code": "GRAVE",
+      "got": "grave",
+      "match": true
+    },
+    {
+      "pos": 16,
+      "keyid": "1@1.00,1.25",
+      "label": "1",
+      "code": "N1",
+      "got": "1",
+      "match": true
+    },
+    {
+      "pos": 17,
+      "keyid": "2@2.00,1.25",
+      "label": "2",
+      "code": "N2",
+      "got": "2",
+      "match": true
+    },
+    {
+      "pos": 18,
+      "keyid": "3@3.00,1.25",
+      "label": "3",
+      "code": "N3",
+      "got": "3",
+      "match": true
+    },
+    {
+      "pos": 19,
+      "keyid": "4@4.00,1.25",
+      "label": "4",
+      "code": "N4",
+      "got": "4",
+      "match": true
+    },
+    {
+      "pos": 20,
+      "keyid": "5@5.00,1.25",
+      "label": "5",
+      "code": "N5",
+      "got": "5",
+      "match": true
+    },
+    {
+      "pos": 21,
+      "keyid": "6@6.00,1.25",
+      "label": "6",
+      "code": "N6",
+      "got": "6",
+      "match": true
+    },
+    {
+      "pos": 22,
+      "keyid": "7@7.00,1.25",
+      "label": "7",
+      "code": "N7",
+      "got": "7",
+      "match": true
+    },
+    {
+      "pos": 23,
+      "keyid": "8@8.00,1.25",
+      "label": "8",
+      "code": "N8",
+      "got": "8",
+      "match": true
+    },
+    {
+      "pos": 24,
+      "keyid": "9@9.00,1.25",
+      "label": "9",
+      "code": "N9",
+      "got": "9",
+      "match": true
+    },
+    {
+      "pos": 25,
+      "keyid": "0@10.00,1.25",
+      "label": "0",
+      "code": "N0",
+      "got": "0",
+      "match": true
+    },
+    {
+      "pos": 26,
+      "keyid": "-@11.00,1.25",
+      "label": "-",
+      "code": "MINUS",
+      "got": "minus",
+      "match": true
+    },
+    {
+      "pos": 27,
+      "keyid": "=@12.00,1.25",
+      "label": "=",
+      "code": "EQUAL",
+      "got": "equal",
+      "match": true
+    },
+    {
+      "pos": 28,
+      "keyid": "Bksp@13.00,1.25",
+      "label": "Bksp",
+      "code": "BSPC",
+      "got": "BackSpace",
+      "match": true
+    },
+    {
+      "pos": 29,
+      "keyid": "Ins@15.25,1.25",
+      "label": "Ins",
+      "code": "INS",
+      "got": "Insert",
+      "match": true
+    },
+    {
+      "pos": 30,
+      "keyid": "Home@16.25,1.25",
+      "label": "Home",
+      "code": "HOME",
+      "got": "Home",
+      "match": true
+    },
+    {
+      "pos": 31,
+      "keyid": "PgUp@17.25,1.25",
+      "label": "PgUp",
+      "code": "PG_UP",
+      "got": "Prior",
+      "match": true
+    },
+    {
+      "pos": 32,
+      "keyid": "Tab@0.00,2.25",
+      "label": "Tab",
+      "code": "TAB",
+      "got": "Tab",
+      "match": true
+    },
+    {
+      "pos": 33,
+      "keyid": "Q@1.50,2.25",
+      "label": "Q",
+      "code": "Q",
+      "got": "Q",
+      "match": true
+    },
+    {
+      "pos": 34,
+      "keyid": "W@2.50,2.25",
+      "label": "W",
+      "code": "W",
+      "got": "W",
+      "match": true
+    },
+    {
+      "pos": 35,
+      "keyid": "E@3.50,2.25",
+      "label": "E",
+      "code": "E",
+      "got": "E",
+      "match": true
+    },
+    {
+      "pos": 36,
+      "keyid": "R@4.50,2.25",
+      "label": "R",
+      "code": "R",
+      "got": "R",
+      "match": true
+    },
+    {
+      "pos": 37,
+      "keyid": "T@5.50,2.25",
+      "label": "T",
+      "code": "T",
+      "got": "T",
+      "match": true
+    },
+    {
+      "pos": 38,
+      "keyid": "Y@6.50,2.25",
+      "label": "Y",
+      "code": "Y",
+      "got": "Y",
+      "match": true
+    },
+    {
+      "pos": 39,
+      "keyid": "U@7.50,2.25",
+      "label": "U",
+      "code": "U",
+      "got": "U",
+      "match": true
+    },
+    {
+      "pos": 40,
+      "keyid": "I@8.50,2.25",
+      "label": "I",
+      "code": "I",
+      "got": "I",
+      "match": true
+    },
+    {
+      "pos": 41,
+      "keyid": "O@9.50,2.25",
+      "label": "O",
+      "code": "O",
+      "got": "O",
+      "match": true
+    },
+    {
+      "pos": 42,
+      "keyid": "P@10.50,2.25",
+      "label": "P",
+      "code": "P",
+      "got": "P",
+      "match": true
+    },
+    {
+      "pos": 43,
+      "keyid": "[@11.50,2.25",
+      "label": "[",
+      "code": "LBKT",
+      "got": "bracketleft",
+      "match": true
+    },
+    {
+      "pos": 44,
+      "keyid": "]@12.50,2.25",
+      "label": "]",
+      "code": "RBKT",
+      "got": "bracketright",
+      "match": true
+    },
+    {
+      "pos": 45,
+      "keyid": "Del@15.25,2.25",
+      "label": "Del",
+      "code": "DEL",
+      "got": "Delete",
+      "match": true
+    },
+    {
+      "pos": 46,
+      "keyid": "End@16.25,2.25",
+      "label": "End",
+      "code": "END",
+      "got": "End",
+      "match": true
+    },
+    {
+      "pos": 47,
+      "keyid": "PgDn@17.25,2.25",
+      "label": "PgDn",
+      "code": "PG_DN",
+      "got": "Next",
+      "match": true
+    },
+    {
+      "pos": 48,
+      "keyid": "Caps@0.00,3.25",
+      "label": "Caps",
+      "code": "CAPS",
+      "got": "Caps_Lock",
+      "match": true
+    },
+    {
+      "pos": 49,
+      "keyid": "A@1.75,3.25",
+      "label": "A",
+      "code": "A",
+      "got": "a",
+      "match": true
+    },
+    {
+      "pos": 50,
+      "keyid": "S@2.75,3.25",
+      "label": "S",
+      "code": "S",
+      "got": "s",
+      "match": true
+    },
+    {
+      "pos": 51,
+      "keyid": "D@3.75,3.25",
+      "label": "D",
+      "code": "D",
+      "got": "d",
+      "match": true
+    },
+    {
+      "pos": 52,
+      "keyid": "F@4.75,3.25",
+      "label": "F",
+      "code": "F",
+      "got": "f",
+      "match": true
+    },
+    {
+      "pos": 53,
+      "keyid": "G@5.75,3.25",
+      "label": "G",
+      "code": "G",
+      "got": "g",
+      "match": true
+    },
+    {
+      "pos": 54,
+      "keyid": "H@6.75,3.25",
+      "label": "H",
+      "code": "H",
+      "got": "h",
+      "match": true
+    },
+    {
+      "pos": 55,
+      "keyid": "J@7.75,3.25",
+      "label": "J",
+      "code": "J",
+      "got": "j",
+      "match": true
+    },
+    {
+      "pos": 56,
+      "keyid": "K@8.75,3.25",
+      "label": "K",
+      "code": "K",
+      "got": "k",
+      "match": true
+    },
+    {
+      "pos": 57,
+      "keyid": "L@9.75,3.25",
+      "label": "L",
+      "code": "L",
+      "got": "l",
+      "match": true
+    },
+    {
+      "pos": 58,
+      "keyid": ";@10.75,3.25",
+      "label": ";",
+      "code": "SEMI",
+      "got": "semicolon",
+      "match": true
+    },
+    {
+      "pos": 59,
+      "keyid": "'@11.75,3.25",
+      "label": "'",
+      "code": "SQT",
+      "got": "apostrophe",
+      "match": true
+    },
+    {
+      "pos": 60,
+      "keyid": "Enter@12.75,3.25",
+      "label": "Enter",
+      "code": "RET",
+      "got": "Return",
+      "match": true
+    },
+    {
+      "pos": 61,
+      "keyid": "LShift@0.00,4.25",
+      "label": "LShift",
+      "code": "LSHFT",
+      "got": "Shift_L",
+      "match": true
+    },
+    {
+      "pos": 62,
+      "keyid": "Z@2.25,4.25",
+      "label": "Z",
+      "code": "Z",
+      "got": "x",
+      "match": false
+    },
+    {
+      "pos": 63,
+      "keyid": "X@3.25,4.25",
+      "label": "X",
+      "code": "X",
+      "got": "c",
+      "match": false
+    },
+    {
+      "pos": 64,
+      "keyid": "C@4.25,4.25",
+      "label": "C",
+      "code": "C",
+      "got": "v",
+      "match": false
+    },
+    {
+      "pos": 65,
+      "keyid": "V@5.25,4.25",
+      "label": "V",
+      "code": "V",
+      "got": "b",
+      "match": false
+    },
+    {
+      "pos": 66,
+      "keyid": "B@6.25,4.25",
+      "label": "B",
+      "code": "B",
+      "got": "n",
+      "match": false
+    },
+    {
+      "pos": 67,
+      "keyid": "N@7.25,4.25",
+      "label": "N",
+      "code": "N",
+      "got": "m",
+      "match": false
+    },
+    {
+      "pos": 68,
+      "keyid": "M@8.25,4.25",
+      "label": "M",
+      "code": "M",
+      "got": "comma",
+      "match": false
+    },
+    {
+      "pos": 69,
+      "keyid": ",@9.25,4.25",
+      "label": ",",
+      "code": "COMMA",
+      "got": "period",
+      "match": false
+    },
+    {
+      "pos": 70,
+      "keyid": ".@10.25,4.25",
+      "label": ".",
+      "code": "DOT",
+      "got": "slash",
+      "match": false
+    },
+    {
+      "pos": 71,
+      "keyid": "/@11.25,4.25",
+      "label": "/",
+      "code": "FSLH",
+      "got": "Shift_R",
+      "match": false
+    },
+    {
+      "pos": 72,
+      "keyid": "RShift@12.25,4.25",
+      "label": "RShift",
+      "code": "RSHFT",
+      "got": "(skipped)",
+      "match": false
+    },
+    {
+      "pos": 73,
+      "keyid": "Up@16.25,4.25",
+      "label": "Up",
+      "code": "UP",
+      "got": "Up",
+      "match": true
+    },
+    {
+      "pos": 74,
+      "keyid": "LCtrl@0.00,5.25",
+      "label": "LCtrl",
+      "code": "LCTRL",
+      "got": "Control_L",
+      "match": true
+    },
+    {
+      "pos": 75,
+      "keyid": "LWin@1.25,5.25",
+      "label": "LWin",
+      "code": "LGUI",
+      "got": "Win_L",
+      "match": true
+    },
+    {
+      "pos": 76,
+      "keyid": "LAlt@2.50,5.25",
+      "label": "LAlt",
+      "code": "LALT",
+      "got": "Alt_L",
+      "match": true
+    },
+    {
+      "pos": 77,
+      "keyid": "Space@3.75,5.25",
+      "label": "Space",
+      "code": "SPACE",
+      "got": "space",
+      "match": true
+    },
+    {
+      "pos": 78,
+      "keyid": "RAlt@10.00,5.25",
+      "label": "RAlt",
+      "code": "RALT",
+      "got": "Win_R",
+      "match": false
+    },
+    {
+      "pos": 79,
+      "keyid": "RWin@11.25,5.25",
+      "label": "RWin",
+      "code": "RGUI",
+      "got": "App",
+      "match": false
+    },
+    {
+      "pos": 80,
+      "keyid": "Menu@12.50,5.25",
+      "label": "Menu",
+      "code": "K_APP",
+      "got": "App",
+      "match": true
+    },
+    {
+      "pos": 81,
+      "keyid": "RCtrl@13.75,5.25",
+      "label": "RCtrl",
+      "code": "RCTRL",
+      "got": "Control_R",
+      "match": true
+    },
+    {
+      "pos": 82,
+      "keyid": "Left@15.25,5.25",
+      "label": "Left",
+      "code": "LEFT",
+      "got": "Left",
+      "match": true
+    },
+    {
+      "pos": 83,
+      "keyid": "Down@16.25,5.25",
+      "label": "Down",
+      "code": "DOWN",
+      "got": "Down",
+      "match": true
+    },
+    {
+      "pos": 84,
+      "keyid": "Right@17.25,5.25",
+      "label": "Right",
+      "code": "RIGHT",
+      "got": "Right",
+      "match": true
+    }
+  ]
+}

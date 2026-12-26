@@ -1,0 +1,35 @@
+/*
+ * WHAT THIS DOES (plain English):
+ * The LPC55 can route many signals to each physical pin. This file is the "pin mux" —
+ * it locks the SPI/USB signals onto the exact pins we proved from the dump, so the
+ * LED bus and USB come up on the right legs. (Matrix row/col pins are plain GPIO and
+ * are set directly in k70core.dts, so they aren't repeated here.)
+ *
+ * PROVEN pin functions from the firmware's IOCON setup.
+ */
+#include <zephyr/dt-bindings/pinctrl/nxp-lpc-iocon-pinctrl.h>
+
+&pinctrl {
+	/* Flexcomm5 = LED SPI master: SCK=P0_7, MOSI=P0_8, MISO=P0_9 (all IOCON FUNC3) */
+	pinmux_flexcomm5_spi: pinmux_flexcomm5_spi {
+		group0 {
+			pinmux = <IOCON_PIO0_7_FC5_SCK>,
+			         <IOCON_PIO0_8_FC5_RXD_SDA_MOSI_DATA>,
+			         <IOCON_PIO0_9_FC5_TXD_SCL_MISO_WS>;
+			slew-rate = "standard";
+		};
+	};
+
+	/* USB full-speed device (USB0). TODO: confirm exact USB pin/clk nodes for this SoC. */
+	pinmux_usbfs: pinmux_usbfs {
+		group0 {
+			pinmux = <IOCON_PIO0_22_USB0_VBUS>;
+		};
+	};
+};
+
+/* LED chip-selects are driven as plain GPIO (firmware bit-bangs them), not SSEL:
+ *   LED driver #1 CS = P1_14 (active low)
+ *   LED driver #2 CS = P1_15 (active low)
+ * LED-driver reset/enable lines (NOT matrix rows): PIO0_10, P1_13.
+ */

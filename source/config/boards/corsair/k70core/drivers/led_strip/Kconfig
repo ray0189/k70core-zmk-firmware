@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# Milestone-1 RGB lights-on boot init (mirror stock). Self-contained: drives
+# Flexcomm5 SPI + GPIO directly, no led_strip binding required yet.
+
+config K70_RGB_BOOT
+	bool "K70 CORE RGB milestone-1 lights-on (mirror stock sequence)"
+	default y
+	select SPI
+	help
+	  At boot, replay the stock firmware's LED init over Flexcomm5 SPI and
+	  turn every key white. Hardware proof that our firmware can drive the
+	  two IS31FL3743x LED drivers. Not the final lighting engine.
+
+config K70_SIGNALRGB
+    bool "K70 vendor HID lighting"
+    depends on K70_RGB_BOOT && ZMK_USB

@@ -1,0 +1,27 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+/ { keymap { compatible="zmk,keymap";
+layer0 { display-name="UK"; bindings = <
+&kp ESC &kp F1 &kp F2 &kp F3 &kp F4 &kp F5 &kp F6 &kp F7 &kp F8 &kp F9 &kp F10 &kp F11 &kp F12 &kp C_PP &k70 1 &kp GRAVE &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp MINUS &kp EQUAL &kp BSPC &kp INS &kp HOME &kp PG_UP &kp TAB &kp Q &kp W &kp E &kp R &kp T &kp Y &kp U &kp I &kp O &kp P &kp LBKT &kp RBKT &kp DEL &kp END &kp PG_DN &kp CAPS &kp A &kp S &kp D &kp F &kp G &kp H &kp J &kp K &kp L &kp SEMI &kp SQT &kp NUHS &kp RET &kp LSHFT &kp NUBS &kp Z &kp X &kp C &kp V &kp B &kp N &kp M &kp COMMA &kp DOT &kp FSLH &kp RSHFT &kp UP &kp LCTRL &k70 2 &kp LALT &kp SPACE &kp RALT &mo 1 &kp K_APP &kp RCTRL &kp LEFT &kp DOWN &kp RIGHT
+>; };
+layer1 { display-name="Fn"; bindings = <
+&trans &kp SLCK &tog 2 &k70 3 &k70 4 &kp C_STOP &kp C_PREV &kp C_PP &kp C_NEXT &k70 5 &trans &trans &k70 6 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+>; };
+layer2 { display-name="Profile"; bindings = <
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans
+>; };
+layer3 { display-name="Test"; bindings = <
+&trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &kp F13 &kp F14 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &kp F15 &trans &trans &kp F16 &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &kp F17 &trans &trans &kp F22 &trans &trans &kp F18 &kp F19 &kp F20 &kp F21 &trans &trans &trans
+>; };
+}; combos { compatible="zmk,combos"; test_controls {timeout-ms=<80>; key-positions=<0 11>; bindings=<&tog 3>; }; }; };
+
+/ { combos {
+    compatible = "zmk,combos";
+    studio_unlock {
+        timeout-ms = <80>;
+        key-positions = <0 12>;
+        bindings = <&studio_unlock>;
+    };
+}; };
+/ { keymap {
+}; };

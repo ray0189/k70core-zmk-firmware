@@ -1,0 +1,41 @@
+NOTICE — third-party components and attribution
+================================================
+
+This project is a custom ZMK firmware port for the Corsair K70 CORE RGB TKL.
+It would not exist without the open-source projects below. Credit where it's
+due:
+
+ZMK Firmware
+  https://zmk.dev  ·  https://github.com/zmkfirmware/zmk
+  License: MIT
+  The keyboard firmware framework everything here is built on — USB HID, the
+  keymap and behavior system, ZMK Studio, and the build tooling. This project
+  only adds a board definition and some drivers on top of ZMK.
+
+Zephyr RTOS
+  https://www.zephyrproject.org/
+  License: Apache-2.0
+  The real-time OS beneath ZMK, including NXP LPC55S16 SoC support.
+
+NXP MCUXpresso SDK (HAL)
+  https://www.nxp.com/
+  License: see NXP SDK terms.
+  Hardware abstraction (clocks, GPIO, Flexcomm/SPI) for the LPC55S16.
+
+--------------------------------------------------------------------------
+
+Corsair proprietary firmware — firmware/stock/stock.bin
+  This file is Corsair's original K70 CORE firmware ("Moog" v1.4.21),
+  SHA-256 b9420c35a4d0a9a056bd688ee71c9bf7525a0eb76c060a8db7f52a1e94eff8ae.
+  It is Corsair's intellectual property. It is included here ONLY so that an
+  owner of this exact keyboard can restore ("recover") their own device to
+  stock. It is NOT licensed under this repository's license and is NOT
+  authorized for any other use or redistribution. If you are Corsair and want
+  it removed, open an issue.
+
+This project is not affiliated with, authorized, or endorsed by Corsair.
+"Corsair", "K70", and "iCUE" are trademarks of their respective owner, used
+here only for identification.
+
+WARNING: Flashing custom firmware can permanently damage hardware. Everything
+here is provided as-is, with no warranty. Use at your own risk.

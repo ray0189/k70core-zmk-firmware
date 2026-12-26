@@ -1,0 +1,11 @@
+/* USB diagnostic. No scanner GPIO configuration and no injected key events. */
+&kscan0 { status = "disabled"; };
+/ {
+    chosen { zmk,kscan = &silent_scan; };
+    silent_scan: silent-scan {
+        compatible = "zmk,kscan-mock";
+        rows = <6>;
+        columns = <13>;
+        events = <>;
+    };
+};

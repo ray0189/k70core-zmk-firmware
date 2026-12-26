@@ -1,0 +1,8 @@
+# WHAT THIS DOES (plain English): the board's "ID card" for Zephyr 4.1's board system
+# — our board name and which chip it is (NXP LPC55S16).
+board:
+  name: k70core
+  full_name: Corsair K70 CORE RGB TKL
+  vendor: corsair
+  socs:
+    - name: lpc55s16

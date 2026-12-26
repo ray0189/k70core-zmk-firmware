@@ -1,0 +1,86 @@
+diff --git a/arch/arm/core/cortex_m/reset.S b/arch/arm/core/cortex_m/reset.S
+index 742a3fe3d..a06c55f0f 100644
+--- a/arch/arm/core/cortex_m/reset.S
++++ b/arch/arm/core/cortex_m/reset.S
+@@ -67,6 +67,33 @@ SECTION_SUBSEC_FUNC(TEXT,_reset_section,z_arm_reset)
+  * search for a __start symbol instead, so create that alias here.
+  */
+ SECTION_SUBSEC_FUNC(TEXT,_reset_section,__start)
++#if defined(CONFIG_BOARD_K70CORE) && defined(CONFIG_ZMK_STUDIO)
++    /* Enable SRAM1/2 before Zephyr uses stacks beyond SRAM0. */
++    cpsid i
++    ldr r0, =0x40000220
++    movs r1, #0x18
++    str r1, [r0]
++    dsb
++    isb
++#endif
++
++#if defined(CONFIG_BOARD_K70CORE)
++    /* Corsair branches here without a processor reset. Stop inherited
++     * SysTick and clear queued SysTick/PendSV before the NVIC reset. */
++    cpsid i
++    movs r0, #0
++    msr BASEPRI, r0
++    ldr r1, =0xe000e010
++    str r0, [r1]
++    ldr r1, =0xe000ed04
++    ldr r0, =0x0a000000
++    str r0, [r1]
++    dsb
++    /* Match the Corsair loader stack until Zephyr initializes the CPU. */
++    ldr r0, =0x20010000
++    msr msp, r0
++    isb
++#endif
+ 
+ #if defined(CONFIG_INIT_ARCH_HW_AT_BOOT)
+     /* Reset CONTROL register */
+diff --git a/soc/nxp/lpc/lpc55xxx/soc.c b/soc/nxp/lpc/lpc55xxx/soc.c
+index 2d3535833..58063271b 100644
+--- a/soc/nxp/lpc/lpc55xxx/soc.c
++++ b/soc/nxp/lpc/lpc55xxx/soc.c
+@@ -121,10 +121,16 @@ __weak void clock_init(void)
+ 	POWER_SetVoltageForFreq(SystemCoreClock);
+ 	/*!< Set FLASH wait states for core */
+ 	CLOCK_SetFLASHAccessCyclesForFreq(SystemCoreClock);
++#if defined(CONFIG_BOARD_K70CORE)
++    /* Keep flash prefetch off during the K70 clock transition and USB test. */
++    SYSCON->FMCCR &= ~SYSCON_FMCCR_PREFEN_MASK;
++    __DSB();
++    __ISB();
++#endif
+ #endif /* !CONFIG_TRUSTED_EXECUTION_NONSECURE */
+ 
+ 
+-#if defined(CONFIG_INIT_PLL0) || defined(CONFIG_INIT_PLL1)
++#if defined(CONFIG_INIT_PLL0) || defined(CONFIG_INIT_PLL1) || defined(CONFIG_BOARD_K70CORE)
+ 	/* Configure XTAL32M */
+ 	ExternalClockFrequency = 16000000U;
+ 	CLOCK_SetupExtClocking(ExternalClockFrequency);
+diff --git a/subsys/usb/device/class/hid/core.c b/subsys/usb/device/class/hid/core.c
+index 442f1a4a0..c5e8cfd1f 100644
+--- a/subsys/usb/device/class/hid/core.c
++++ b/subsys/usb/device/class/hid/core.c
+@@ -747,3 +747,21 @@ LISTIFY(CONFIG_USB_HID_DEVICE_COUNT, DEFINE_HID_EP, (;), _);
+ LISTIFY(CONFIG_USB_HID_DEVICE_COUNT, DEFINE_HID_CFG_DATA, (;), _);
+ LISTIFY(CONFIG_USB_HID_DEVICE_COUNT, DEFINE_HID_DEV_DATA, (;), _);
+ LISTIFY(CONFIG_USB_HID_DEVICE_COUNT, DEFINE_HID_DEVICE, (;), _);
++
++#if defined(CONFIG_BOARD_K70CORE)
++/* The HID device is local to this translation unit. Avoid a runtime
++ * string lookup during the K70 application init sequence. */
++#ifdef CONFIG_K70_SIGNALRGB
++BUILD_ASSERT(CONFIG_USB_HID_DEVICE_COUNT == 2);
++const struct device *k70_rgb_hid_device(void)
++{
++    return DEVICE_GET(usb_hid_device_1);
++}
++#else
++BUILD_ASSERT(CONFIG_USB_HID_DEVICE_COUNT == 1);
++#endif
++const struct device *k70_hid_device(void)
++{
++    return DEVICE_GET(usb_hid_device_0);
++}
++#endif

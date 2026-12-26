@@ -1,0 +1,9 @@
+﻿# WHAT THIS DOES (plain English):
+# The "build list" for the GitHub-Actions (cloud) route, kept in sync for reference.
+# Entry 1 = normal firmware; entry 2 = the diagnostic firmware for safe row discovery.
+---
+include:
+  - board: k70core
+  - board: k70core
+    snippet: zmk-usb-logging
+    cmake-args: -DEXTRA_CONF_FILE=boards/corsair/k70core/k70core_diag.conf -DDTC_OVERLAY_FILE=boards/corsair/k70core/k70core_diag.overlay

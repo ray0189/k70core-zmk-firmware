@@ -1,0 +1,66 @@
+/*
+ * SKELETON devicetree snippet for IS31FL3743A RGB on the K70 CORE.
+ *
+ * This is NOT auto-included. When ready, either:
+ *   (a) #include "led_rgb.dtsi" at the end of k70core.dts, or
+ *   (b) paste the body into k70core.dts / an overlay (e.g. a led.overlay
+ *       passed via -DEXTRA_DTC_OVERLAY_FILE like usb_only.overlay is).
+ *
+ * Pins are PROVEN from the dump where noted; current/scaling/CS mode = TODO.
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+&pinctrl {
+	/* flexcomm5 SPI pinmux already defined in k70core-pinctrl.dtsi:
+	 *   SCK=P0_7, MOSI=P0_8, MISO=P0_9  (pinmux_flexcomm5_spi)
+	 */
+};
+
+/* Flexcomm5 as SPI master for the LED bus. The SoC node is `disabled`
+ * by default (nxp_lpc55S1x_common.dtsi), so enable + type it here. */
+&flexcomm5 {
+	compatible = "nxp,lpc-spi";
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-0 = <&pinmux_flexcomm5_spi>;
+	pinctrl-names = "default";
+
+	/* CS driven as plain GPIO (stock firmware bit-bangs them), active low:
+	 *   chip 1 CS = P1_14, chip 2 CS = P1_15.
+	 * Using cs-gpios lets the Zephyr SPI driver toggle them automatically.
+	 * TODO: confirm the controller honors per-xfer CS here; if not, fall
+	 * back to driving CS inside the driver (see zmk_plan.md option B). */
+	cs-gpios = <&gpio1 14 GPIO_ACTIVE_LOW>,
+		   <&gpio1 15 GPIO_ACTIVE_LOW>;
+
+	led0: is31fl3743a@0 {
+		compatible = "issi,is31fl3743a";
+		reg = <0>;                       /* CS index 0 -> P1_14 */
+		spi-max-frequency = <1000000>;   /* TODO: confirm max SCK */
+		chain-length = <66>;             /* TODO: real per-chip RGB count */
+		current-limit = <0xFF>;          /* TODO */
+		scaling = <0xFF>;                /* TODO */
+		sdb-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>; /* TODO confirm enable pin */
+	};
+
+	/* Second chip (if present). TODO: confirm count split across chips. */
+	led1: is31fl3743a@1 {
+		compatible = "issi,is31fl3743a";
+		reg = <1>;                       /* CS index 1 -> P1_15 */
+		spi-max-frequency = <1000000>;
+		chain-length = <39>;             /* TODO */
+		current-limit = <0xFF>;
+		scaling = <0xFF>;
+	};
+};
+
+/ {
+	chosen {
+		/* Point ZMK rgb_underglow at the LED device. underglow expects a
+		 * single led-strip device; for two chips see zmk_plan.md
+		 * (aggregator strip vs. driving one chip for milestone 1). */
+		zmk,underglow = &led0;
+	};
+};

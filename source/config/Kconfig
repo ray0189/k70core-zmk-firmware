@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0
+# Top-level Kconfig for the config repo (as a Zephyr module). Sources the
+# out-of-tree driver Kconfig(s).
+
+rsource "boards/corsair/k70core/drivers/led_strip/Kconfig"

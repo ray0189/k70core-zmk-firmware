@@ -1,0 +1,24 @@
+# WHAT THIS DOES (plain English):
+# Tells ZMK's build system to fetch ZMK (and, through it, the Zephyr OS and hardware
+# support) so our board can be compiled. ZMK normally BLOCKS the NXP hardware library
+# (it only ships support for its usual chips), so we add `hal_nxp` back here — the same
+# way ZMK itself re-adds hal_stm32 — pinned to the exact version Zephyr 4.1 expects.
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: main
+      import: app/west.yml
+    - name: hal_nxp               # NXP LPC55 hardware library (ZMK blocks it by default)
+      remote: zephyrproject-rtos
+      revision: 9dc7449014a7380355612453b31be479cb3a6833
+      path: modules/hal/nxp
+      groups:
+        - hal
+  self:
+    path: config

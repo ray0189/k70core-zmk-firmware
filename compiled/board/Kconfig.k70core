@@ -1,0 +1,5 @@
+# WHAT THIS DOES (plain English): when this board is chosen, pull in the LPC55S16
+# chip support and the exact part number (matches Zephyr's lpcxpresso55s16 reference).
+config BOARD_K70CORE
+	select SOC_LPC55S16
+	select SOC_PART_NUMBER_LPC55S16JBD100

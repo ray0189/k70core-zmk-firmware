@@ -1,0 +1,10 @@
+# WHAT THIS DOES (plain English): default name + turn on the key scanner for this board.
+if BOARD_K70CORE
+
+config BOARD
+	default "k70core"
+
+config ZMK_KEYBOARD_NAME
+	default "K70 CORE ZMK"
+
+endif # BOARD_K70CORE

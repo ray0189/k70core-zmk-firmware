@@ -1,0 +1,11 @@
+# WHAT THIS DOES (plain English): tells ZMK that "k70core" is a standalone keyboard
+# board it can build firmware for.
+file_format: "1"
+id: k70core
+name: Corsair K70 CORE RGB TKL
+type: board
+arch: arm
+features:
+  - keys
+siblings:
+  - k70core

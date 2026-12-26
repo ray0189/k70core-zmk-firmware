@@ -1,0 +1,29 @@
+# WHAT THIS DOES (plain English): the default switches for this board — turn on GPIO,
+# the USB keyboard stack, with settings storage disabled. The chip itself is selected
+# by Kconfig.k70core, so it isn't repeated here.
+CONFIG_ARM_MPU=y
+CONFIG_GPIO=y
+CONFIG_PINCTRL=y
+
+# CRITICAL: link the app to run at 0x8000 (the slot0 code-partition), not 0x0.
+# Without this, Zephyr links at flash base 0x0 and the image crashes at the app slot.
+CONFIG_USE_DT_CODE_PARTITION=y
+
+# USB HID keyboard (ZMK's USB output)
+CONFIG_ZMK_USB=y
+
+# Reset inherited Cortex-M interrupt state and stack limits.
+CONFIG_INIT_ARCH_HW_AT_BOOT=y
+
+# Thirteen inputs exceed the eight LPC PINT channels.
+CONFIG_ZMK_KSCAN_MATRIX_POLLING=y
+CONFIG_ZMK_KSCAN_MATRIX_WAIT_BEFORE_INPUTS=5
+CONFIG_MAIN_STACK_SIZE=2048
+CONFIG_ISR_STACK_SIZE=3072
+
+# Internal 96 MHz core. USB PHY still uses the 16 MHz crystal.
+CONFIG_INIT_PLL1=n
+
+# RGB milestone-1: turn the LEDs on at boot (mirror stock). Needs SPI.
+CONFIG_SPI=y
+CONFIG_K70_RGB_BOOT=y

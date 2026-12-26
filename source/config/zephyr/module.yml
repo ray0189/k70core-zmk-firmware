@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# Makes the ZMK config repo a Zephyr module so our out-of-tree driver(s)
+# under boards/corsair/k70core/drivers are compiled and their Kconfig/bindings
+# are picked up. The existing build already passes -DZMK_CONFIG=C:/zmk/config
+# and the repo is the `self` project in west.yml; this file adds the
+# cmake/kconfig/dts hooks.
+#
+# NOTE: do NOT set settings.board_root / dts_root here. The build already
+# passes -DZMK_CONFIG, which registers this repo's boards/ dir as a board root;
+# re-declaring board_root here makes k70core resolve twice ("defined multiple
+# times"). We only need the cmake/kconfig hooks so the LED driver compiles.
+build:
+  cmake: .
+  kconfig: Kconfig

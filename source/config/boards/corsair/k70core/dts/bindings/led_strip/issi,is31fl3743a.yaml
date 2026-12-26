@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+# SKELETON binding for the ISSI IS31FL3743A SPI RGB matrix driver.
+# Modelled on issi,is31fl3733.yaml but on an SPI bus and exposing the
+# led_strip API (chain-length), so ZMK rgb_underglow can treat the whole
+# keyboard as a strip of N RGB LEDs.
+
+description: ISSI IS31FL3743A SPI RGB Matrix LED Driver (led_strip)
+
+compatible: "issi,is31fl3743a"
+
+include: [spi-device.yaml]
+
+properties:
+  chain-length:
+    type: int
+    required: true
+    description: |
+      Number of RGB LEDs (pixels) this chip exposes to the led_strip API.
+      One IS31FL3743A drives up to 66 RGB LEDs (198 channels). With two
+      chips the chosen zmk,underglow node should point at an aggregate, or
+      each chip is its own node - see zmk_plan.md.
+
+  sdb-gpios:
+    type: phandle-array
+    description: |
+      Hardware shutdown / enable pin (active high). Set high at boot to take
+      the controller out of hardware shutdown. TODO: confirm pin (P1_13?).
+
+  current-limit:
+    type: int
+    default: 0xFF
+    description: |
+      Global current control register value (function page reg 0x01),
+      0x00-0xFF. Scales output current for all channels.
+
+  scaling:
+    type: int
+    default: 0xFF
+    description: |
+      Per-channel scaling value written to every channel on the scaling
+      page at init (0x00-0xFF). Acts as a per-channel current ceiling.
+
+  # TODO(dump): add a channel-map property (key index -> r/g/b channel) once
+  # the physical wiring order is extracted. Needed by update_rgb().

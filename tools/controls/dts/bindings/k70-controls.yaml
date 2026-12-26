@@ -1,0 +1,3 @@
+description: K70 dial and keyboard controls
+compatible: "corsair,k70-controls"
+include: one_param.yaml

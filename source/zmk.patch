@@ -1,0 +1,35 @@
+diff --git a/app/src/settings/reset_settings_file.c b/app/src/settings/reset_settings_file.c
+index 1d142868..f1882ae6 100644
+--- a/app/src/settings/reset_settings_file.c
++++ b/app/src/settings/reset_settings_file.c
+@@ -14,9 +14,9 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
+ int zmk_settings_erase(void) {
+     LOG_INF("Erasing settings file");
+ 
+-    int rc = fs_unlink(CONFIG_SETTINGS_FS_FILE);
++    int rc = fs_unlink(CONFIG_SETTINGS_FILE_PATH);
+     if (rc) {
+-        LOG_ERR("Failed to unlink '%s': %d", CONFIG_SETTINGS_FS_FILE, rc);
++        LOG_ERR("Failed to unlink '%s': %d", CONFIG_SETTINGS_FILE_PATH, rc);
+     }
+ 
+     return rc;
+diff --git a/app/src/usb_hid.c b/app/src/usb_hid.c
+index 9adc7db8..a77ca254 100644
+--- a/app/src/usb_hid.c
++++ b/app/src/usb_hid.c
+@@ -236,8 +236,14 @@ int zmk_usb_hid_send_mouse_report() {
+ #endif // IS_ENABLED(CONFIG_ZMK_POINTING)
+ 
+ static int zmk_usb_hid_init(void) {
++#if defined(CONFIG_BOARD_K70CORE)
++    extern const struct device *k70_hid_device(void);
++    hid_dev = k70_hid_device();
++    if (!device_is_ready(hid_dev)) {
++#else
+     hid_dev = device_get_binding("HID_0");
+     if (hid_dev == NULL) {
++#endif
+         LOG_ERR("Unable to locate HID device");
+         return -EINVAL;
+     }

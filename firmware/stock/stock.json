@@ -1,0 +1,24 @@
+{
+    "firmware": {
+        "protocol": "bragi",
+        "device-id": {
+            "pid": "2B01",
+            "vid": "1b1c"
+        },
+        "source": "stock.bin",
+        "provides": {
+            "application": "1.4.21"
+        },
+        "protocol-version": "176",
+        "integrity": "sha512-olleU6OhzUP3aFrFZzM2X0XzuEvxzz0HSB8zZA/cj7+zR7icf4T7u4ODefz/hfxcJbaeDS8b1bVWR/5lFaNJOQ==",
+        "signature": {
+            "algorithm": "RSASSA-PSS-SHA256",
+            "signing-mode": "payload",
+            "format-version": 2,
+            "key-version": 1,
+            "payload-length": 212888,
+            "value": "k97I9S86adHm6n+Hi45G4W+JOTmVk1OzraWV2TMihKxQiXRUSmMI4+Ts9L+Om2TPds3J1XMBD3MIB+r49QXHz4ttLhMBgOcvs2h6xxA/h3uM7GKyPNeQA6cp0ka0zQFtlPaWT7EgSLl3/AZnKxtKZq2GmfZdBkOjdP6GLhTpQOyOmiZUS4D8CRbaYqUYe9d5eUxDGBCikWOfpJvCIN0/72/tHQ2VaCAttxRjtjcb43KW5hgtf4X/WKVQM98VB2B8wojHN0WyloG6+IenWWr6Kkp2+8+Ep/qAeAnXeYo4+rPF00svThjG/d1fXWgjmK2kxRacrdw/jMxztOJMuRyXLA=="
+        }
+    },
+    "manifest-version": "0.1"
+}

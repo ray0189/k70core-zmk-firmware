@@ -1,0 +1,15 @@
+# WHAT THIS DOES (plain English): metadata for the test/build tooling — name, chip,
+# RAM/flash size, and what the board can do.
+identifier: k70core
+name: Corsair K70 CORE RGB TKL
+type: keyboard
+arch: arm
+vendor: corsair
+toolchain:
+  - zephyr
+ram: 64
+flash: 244
+supported:
+  - usb_device
+  - gpio
+  - spi
